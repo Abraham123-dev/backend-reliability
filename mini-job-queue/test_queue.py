@@ -1,6 +1,6 @@
 import time
 
-from queue import MiniJobQueue
+from job_queue import MiniJobQueue
 
 
 def _wait_for(queue, job_id, wanted, timeout=2.0):

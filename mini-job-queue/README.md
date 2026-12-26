@@ -15,10 +15,10 @@ This is the same shape as the bigger Job Queue project in the 15-day sprint (Pos
 ## Run the demo
 
 ```bash
-python queue.py
+python job_queue.py
 ```
 
 ## Files
 
-- `queue.py` — `MiniJobQueue` + a small demo
+- `job_queue.py` — `MiniJobQueue` + a small demo
 - `test_queue.py` — checks a job runs, a failing job retries then lands in the DLQ
