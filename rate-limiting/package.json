@@ -2,14 +2,18 @@
   "name": "rate-limiting",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc && node -e \"require('node:fs').copyFileSync('src/limiter/token-bucket.lua', 'dist/limiter/token-bucket.lua')\"",
+    "start": "node dist/server.js",
+    "test": "tsx --test tests/rate-limiter.test.ts",
+    "test:redis": "tsx --test tests/redis-rate-limiter.test.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.12",
@@ -17,7 +21,8 @@
     "typescript": "^7.1.2"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "redis": "^6.4.0"
+    "ioredis": "^6.2.0"
   }
 }
