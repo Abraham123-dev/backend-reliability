@@ -1,3 +1,5 @@
+-- an atomic lua script for implementing a token bucket rate limiter in Redis
+
 local capacity = tonumber(ARGV[1])
 local refill_rate = tonumber(ARGV[2])
 
